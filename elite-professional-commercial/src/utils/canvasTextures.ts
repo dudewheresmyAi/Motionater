@@ -1,5 +1,5 @@
 import { CanvasTexture, SRGBColorSpace } from "three";
-import { FONT_BRAND } from "./assetLoader";
+import { LOGO_MATRIX, LOGO_SUB_PATHS, LOGO_VIEWBOX, LOGO_WORD_BOTTOM, LOGO_WORD_PATHS } from "../branding/eliteLogo";
 
 const make = (w: number, h: number) => {
   const c = document.createElement("canvas");
@@ -40,51 +40,38 @@ export const createShadowTexture = () => {
 };
 
 /**
- * "ELiTE professional" handle mark, drawn as a metallic rose-gold print.
- * The texture is a placeholder for the approved vector wordmark (Mode A swaps it
- * for branding/elite-professional.svg rasterised at the same aspect).
+ * "ELiTE professional" handle mark: the supplied logo (vector-traced)
+ * printed in metallic rose gold.
  */
 export const createBrandingTexture = (aspect: number) => {
   const W = 1024;
   const H = Math.round(W / aspect);
   const { c, ctx } = make(W, H);
   ctx.clearRect(0, 0, W, H);
-  const grad = ctx.createLinearGradient(0, H * 0.2, W, H * 0.8);
-  grad.addColorStop(0, "#C98F74");
-  grad.addColorStop(0.45, "#F4D8C3");
-  grad.addColorStop(0.6, "#E2B49A");
-  grad.addColorStop(1, "#B9826A");
+  // Supplied logo, traced to vectors. Fit ELiTE letters to ~40% of the band height.
+  const [vx, vy, vw, vh] = LOGO_VIEWBOX;
+  const s = (H * 0.4) / (LOGO_WORD_BOTTOM - vy);
+  const ox = W / 2 - (vw * s) / 2;
+  const oy = H * 0.5 - (vh * s) / 2;
+  const grad = ctx.createLinearGradient(0, oy, 0, oy + vh * s);
+  grad.addColorStop(0, "#F7DDC9");
+  grad.addColorStop(0.38, "#E2B49A");
+  grad.addColorStop(0.66, "#C38A6E");
+  grad.addColorStop(1, "#E9C2A8");
+  const [a, b, cc, d, e, f] = LOGO_MATRIX;
+  ctx.save();
+  ctx.translate(ox, oy);
+  ctx.scale(s, s);
+  ctx.translate(-vx, -vy);
+  ctx.transform(a, b, cc, d, e, f);
+  ctx.fillStyle = "#000";
+  [...LOGO_WORD_PATHS, ...LOGO_SUB_PATHS].forEach((p) => ctx.fill(new Path2D(p)));
+  ctx.restore();
+  // Gradient applied in canvas space so it runs top→bottom across the lockup.
+  ctx.globalCompositeOperation = "source-in";
   ctx.fillStyle = grad;
-  ctx.textAlign = "center";
-  ctx.textBaseline = "alphabetic";
-  // Wordmark: "EL" + small-cap "i" + "TE".
-  const big = H * 0.42;
-  ctx.font = `500 ${big}px ${FONT_BRAND}`;
-  const parts: Array<[string, number]> = [
-    ["EL", big],
-    ["i", big * 0.78],
-    ["TE", big],
-  ];
-  const tracking = big * 0.06;
-  let total = 0;
-  for (const [s, size] of parts) {
-    ctx.font = `500 ${size}px ${FONT_BRAND}`;
-    total += ctx.measureText(s).width + tracking * s.length;
-  }
-  total -= tracking;
-  let x = W / 2 - total / 2;
-  const baseline = H * 0.56;
-  ctx.textAlign = "left";
-  for (const [s, size] of parts) {
-    ctx.font = `500 ${size}px ${FONT_BRAND}`;
-    for (const ch of s) {
-      ctx.fillText(ch, x, baseline);
-      x += ctx.measureText(ch).width + tracking;
-    }
-  }
-  ctx.textAlign = "center";
-  ctx.font = `italic 400 ${H * 0.19}px ${FONT_BRAND}`;
-  ctx.fillText("professional", W / 2 + total * 0.12, H * 0.8);
+  ctx.fillRect(0, 0, W, H);
+  ctx.globalCompositeOperation = "source-over";
   const t = new CanvasTexture(c);
   t.colorSpace = SRGBColorSpace;
   t.anisotropy = 8;

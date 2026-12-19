@@ -78,7 +78,7 @@ copy in `COPY` (same file), and sound in `src/audio/AudioCueSheet.ts`.
 | Placeholder (Mode B) | Replace with (Mode A) | Where |
 |---|---|---|
 | Procedural product geometry | Manufacturer GLB | `public/models/elite-analyzer.glb`, then `DEFAULT_ASSET_MODE = "production"` |
-| Typographic ELiTE wordmark | Approved SVG | `public/branding/` → `typography/BrandLockup.tsx`, `utils/canvasTextures.ts` |
+| Traced ELiTE logo (`src/branding/eliteLogo.ts`) | Master vector logo | `public/branding/` → `typography/BrandLockup.tsx`, `utils/canvasTextures.ts` |
 | Illustrative procedural scans | Product-captured 50X scans | `public/scans/` → `interface/ScanComparison.tsx` |
 | Demonstration analysis values | Approved sample output | `interface/BentoGrid.tsx` (`ANALYSIS`) |
 | Procedural score & SFX | Licensed music / sound design | `public/audio/` (same filenames) |

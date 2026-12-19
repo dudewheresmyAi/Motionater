@@ -141,7 +141,7 @@ then render with `--props='{"voiceOver":true,"assetMode":"procedural"}'` (score 
 | "Scalp Allergy", "Hair Loss" feature names | Manufacturer names preserved | Visuals are non-diagnostic (sensitivity indicator, trend); legal to confirm no medical claim |
 | Analysis values (62, 18 %, Mild, Stable, 142/cm², score 82) | **Demonstration data**, labelled on screen | Replace with approved sample output |
 | Microscopic scalp imagery | **Illustrative / procedural**, labelled on screen | Replace with approved product-captured scans |
-| ELiTE wordmark | Typographic recreation | Replace with approved vector artwork |
+| ELiTE wordmark | Vector-traced from the supplied logo (`public/branding/elite-logo-source.png`) | Swap for the master vector file if the brand has one |
 | HotMac Intelligence app UI | Designed interface, not screenshots | Replace with approved app screenshots or obtain sign-off |
 | Product geometry | Procedural digital twin from reference photos | Replace with CAD/GLB (Mode A) |
 

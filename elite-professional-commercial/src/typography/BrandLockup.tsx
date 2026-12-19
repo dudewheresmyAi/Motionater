@@ -1,60 +1,55 @@
+import { useId } from "react";
 import { useCurrentFrame } from "remotion";
-import { FONT_BRAND, FONT_UI } from "../utils/assetLoader";
+import { LOGO_SUB_PATHS, LOGO_TRANSFORM, LOGO_VIEWBOX, LOGO_WORD_BOTTOM, LOGO_WORD_PATHS } from "../branding/eliteLogo";
+import { FONT_UI } from "../utils/assetLoader";
 import { progress } from "../utils/animation";
 import { useLayout } from "../utils/layout";
 import { COPY } from "../utils/constants";
 
-const ROSE_GOLD_TEXT: React.CSSProperties = {
-  backgroundImage: "linear-gradient(100deg, #B9826A 0%, #E2B49A 28%, #F4D8C3 46%, #E2B49A 62%, #C48D72 100%)",
-  WebkitBackgroundClip: "text",
-  backgroundClip: "text",
-  color: "transparent",
-};
-
 /**
- * ELiTE wordmark (placeholder recreation; swap for branding/elite-wordmark.svg
- * in production mode). `sheen` 0..1 moves a specular highlight through the type.
+ * The supplied ELiTE professional logo (vector-traced from
+ * public/branding/elite-logo-source.png) filled with brushed rose gold.
+ * `sheen` 0..1 moves a specular highlight through the letters.
  */
 export const EliteWordmark: React.FC<{ size: number; sheen?: number; showSub?: boolean }> = ({
   size,
   sheen = -1,
   showSub = true,
 }) => {
-  const sheenPos = -30 + sheen * 160;
+  const id = useId().replace(/:/g, "");
+  const [vx, vy, vw, vhFull] = LOGO_VIEWBOX;
+  const vh = showSub ? vhFull : LOGO_WORD_BOTTOM - vy + 4;
+  // `size` = height of the ELiTE letters (cap height), matching the old API.
+  const scale = size / (LOGO_WORD_BOTTOM - vy);
+  const p = -0.3 + sheen * 1.6;
   return (
-    <div style={{ position: "relative", display: "inline-block", lineHeight: 1 }}>
-      <div
-        style={{
-          fontFamily: FONT_BRAND,
-          fontWeight: 500,
-          fontSize: size,
-          letterSpacing: "0.06em",
-          ...ROSE_GOLD_TEXT,
-          backgroundImage:
-            sheen >= 0
-              ? `linear-gradient(100deg, rgba(255,255,255,0) ${sheenPos - 12}%, rgba(255,246,236,0.95) ${sheenPos}%, rgba(255,255,255,0) ${sheenPos + 12}%), ${ROSE_GOLD_TEXT.backgroundImage}`
-              : ROSE_GOLD_TEXT.backgroundImage,
-        }}
-      >
-        EL<span style={{ fontSize: "0.8em" }}>i</span>TE
-      </div>
-      {showSub && (
-        <div
-          style={{
-            fontFamily: FONT_BRAND,
-            fontStyle: "italic",
-            fontSize: size * 0.34,
-            letterSpacing: "0.02em",
-            marginTop: -size * 0.04,
-            textAlign: "right",
-            paddingRight: size * 0.08,
-            ...ROSE_GOLD_TEXT,
-          }}
-        >
-          professional
-        </div>
-      )}
-    </div>
+    <svg width={vw * scale} height={vh * scale} viewBox={`${vx} ${vy} ${vw} ${vh}`} style={{ display: "block", overflow: "visible" }}>
+      <defs>
+        <linearGradient id={`rg${id}`} x1="0" y1={vy} x2="0" y2={vy + vhFull} gradientUnits="userSpaceOnUse">
+          <stop offset="0" stopColor="#F7DDC9" />
+          <stop offset="0.38" stopColor="#E2B49A" />
+          <stop offset="0.66" stopColor="#C38A6E" />
+          <stop offset="1" stopColor="#E9C2A8" />
+        </linearGradient>
+        <linearGradient id={`sh${id}`} x1="0" y1="0" x2="1" y2="0.25">
+          <stop offset={p - 0.1} stopColor="#FFF7EE" stopOpacity="0" />
+          <stop offset={p} stopColor="#FFF7EE" stopOpacity="0.95" />
+          <stop offset={p + 0.1} stopColor="#FFF7EE" stopOpacity="0" />
+        </linearGradient>
+        <mask id={`m${id}`} maskUnits="userSpaceOnUse" x={vx} y={vy} width={vw} height={vhFull}>
+          <g transform={LOGO_TRANSFORM} fill="#fff">
+            {LOGO_WORD_PATHS.map((d, i) => (
+              <path key={i} d={d} />
+            ))}
+            {showSub && LOGO_SUB_PATHS.map((d, i) => <path key={`s${i}`} d={d} />)}
+          </g>
+        </mask>
+      </defs>
+      <g mask={`url(#m${id})`}>
+        <rect x={vx} y={vy} width={vw} height={vhFull} fill={`url(#rg${id})`} />
+        {sheen >= 0 && <rect x={vx} y={vy} width={vw} height={vhFull} fill={`url(#sh${id})`} />}
+      </g>
+    </svg>
   );
 };
 

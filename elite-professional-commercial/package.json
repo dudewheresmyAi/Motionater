@@ -1,0 +1,52 @@
+{
+  "name": "elite-professional-commercial",
+  "version": "1.0.0",
+  "description": "ELiTE professional \u2014 Beyond the Surface: 30s cinematic product film (Remotion + Three.js)",
+  "repository": {},
+  "license": "UNLICENSED",
+  "engines": {
+    "node": "^20.19.0 || ^22.13.0 || >=24"
+  },
+  "private": true,
+  "dependencies": {
+    "@fontsource/cormorant-garamond": "^5.3.1",
+    "@fontsource/inter": "^5.3.2",
+    "@react-three/fiber": "^9.8.2",
+    "@remotion/cli": "4.0.550",
+    "@remotion/media": "4.0.550",
+    "@remotion/three": "4.0.550",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.550",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@remotion/eslint-config-flat": "4.0.550",
+    "@types/react": "19.3.0",
+    "@types/three": "^0.187.0",
+    "@types/web": "0.0.166",
+    "eslint": "10.15.0",
+    "prettier": "3.8.1",
+    "typescript": "5.9.3"
+  },
+  "scripts": {
+    "dev": "remotion studio",
+    "build": "remotion bundle",
+    "upgrade": "remotion upgrade",
+    "lint": "eslint src && tsc",
+    "audio": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/generate-audio.ts",
+    "render:4k": "remotion render EliteProfessionalCommercial renders/elite-professional-4k-master.mov --codec=prores --prores-profile=hq",
+    "render:4k:mp4": "remotion render EliteProfessionalCommercial renders/elite-professional-4k.mp4 --codec=h264 --crf=14",
+    "render:fhd": "remotion render EliteProfessional-FHD renders/elite-professional-1080p.mp4 --codec=h264 --crf=16",
+    "render:vertical": "remotion render EliteProfessional-Vertical renders/elite-professional-9x16.mp4 --codec=h264 --crf=17",
+    "render:feed": "remotion render EliteProfessional-Feed renders/elite-professional-4x5.mp4 --codec=h264 --crf=17",
+    "render:square": "remotion render EliteProfessional-Square renders/elite-professional-1x1.mp4 --codec=h264 --crf=17",
+    "render:15s": "remotion render EliteProfessional-15s renders/elite-professional-15s.mp4 --codec=h264 --crf=16",
+    "render:6s": "remotion render EliteProfessional-6s-Bumper renders/elite-professional-6s.mp4 --codec=h264 --crf=16",
+    "render:loop": "remotion render EliteProfessional-HeroLoop renders/elite-professional-hero-loop.mp4 --codec=h264 --crf=18 --muted",
+    "render:vo": "remotion render EliteProfessional-FHD renders/elite-professional-1080p-vo.mp4 --props={\"voiceOver\":true,\"assetMode\":\"procedural\"}"
+  },
+  "allowScripts": {
+    "esbuild": false
+  }
+}

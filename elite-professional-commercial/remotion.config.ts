@@ -15,4 +15,5 @@ Config.setAudioCodec("aac");
 // WebGL: "swangle" (SwiftShader) works everywhere incl. headless CI; use "angle"
 // on a GPU workstation for much faster renders.
 Config.setChromiumOpenGlRenderer("swangle");
-Config.setConcurrency(2);
+// SwiftShader is already multi-threaded: 1 tab is fastest on CPU. Raise with a GPU (--gl=angle).
+Config.setConcurrency(1);

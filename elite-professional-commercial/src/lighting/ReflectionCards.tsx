@@ -107,7 +107,7 @@ export const StudioEnvironment: React.FC<{ params: EnvParams; intensity?: number
 
   useLayoutEffect(() => {
     applyParams(rig, params);
-    const rt = pmrem.fromScene(rig.scene, 0, 0.1, 100);
+    const rt = pmrem.fromScene(rig.scene, 0, 0.1, 100, { size: 128 });
     const prev = current.current;
     current.current = rt;
     scene.environment = rt.texture;

@@ -1,18 +1,21 @@
 /** Multi-element optical glass: transmissive, near-zero roughness, crown-glass IOR. */
 export const OPTICAL_GLASS = {
-  color: "#ffffff",
+  color: "#e8f2ff",
   metalness: 0,
   roughness: 0.02,
-  transmission: 1,
-  thickness: 0.06,
   ior: 1.52,
+  reflectivity: 0.75,
   clearcoat: 1,
   clearcoatRoughness: 0.02,
-  attenuationColor: "#d9ecff",
-  attenuationDistance: 0.6,
-  envMapIntensity: 1.4,
+  envMapIntensity: 1.8,
   transparent: true,
+  opacity: 0.22,
+  depthWrite: false,
 } as const;
+/*
+ * Reflective/alpha glass rather than screen-space transmission: identical look
+ * over the dark internal barrel, at half the per-frame render cost.
+ */
 
 /** Dark internal barrel behind the glass (gives the lens depth). */
 export const LENS_BARREL = {
